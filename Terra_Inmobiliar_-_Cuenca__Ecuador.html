@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terra Inmobiliar | Propiedades y Proyectos en Cuenca, Ecuador</title>
+  <meta name="description" content="Terra Inmobiliar Cuenca: Casas en Villa Roma, Av. General Escandón, Javier Loyola, El Valle, Suites y Condominio Vilanova. Contáctanos al 096 000 1629 / 098 754 5172." />
+
+  <!-- Tipografías editoriales: Fraunces + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stoneBg: '#F8F7F4',
+            stoneCard: '#FFFFFF',
+            stoneSoft: '#EFECE6',
+            stoneBorder: '#E3DFD5',
+            forest: '#1A362D',
+            forestLight: '#274E41',
+            bronze: '#B08D57',
+            bronzeDark: '#937342',
+            mutedText: '#5C6460'
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 12px 32px -10px rgba(26, 54, 45, 0.09)',
+            card: '0 4px 20px -2px rgba(26, 54, 45, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #1A362D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .property-card img {
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .property-card:hover img {
+      transform: scale(1.04);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFECE6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4BEB1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-bronze/20 selection:text-forest">
+
+  <!-- Notificaciones flotantes (reemplaza alert) -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[80] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       1. ENCABEZADO (HEADER) - TERRA INMOBILIAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-stoneBg/95 backdrop-blur-md border-b border-stoneBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Identidad Terra Inmobiliar -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-forest text-stoneBg flex items-center justify-center shadow-xs group-hover:bg-bronze transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 10h.01M15 10h.01M9 14h.01M15 14h.01" />
+            </svg>
+          </div>
+          <div>
+            <span id="brand-name-display" class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-forest block leading-none">
+              Terra <span class="font-normal italic text-bronze">Inmobiliar</span>
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.18em] text-mutedText font-medium block mt-1">
+              Cuenca · Azuay · Ecuador
+            </span>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-forest/85">
+          <a href="#propiedades" class="hover:text-bronze transition-colors py-2">Propiedades</a>
+          <a href="#valorar" class="hover:text-bronze transition-colors py-2">Vender / Valorar</a>
+          <a href="#contacto" class="hover:text-bronze transition-colors py-2">Contáctanos</a>
+        </nav>
+
+        <!-- Acciones: Gestionar + Favoritos + WhatsApp -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button
+            type="button"
+            onclick="openManageModal()"
+            title="Editar fotos, precios o agregar propiedades"
+            class="p-2.5 rounded-xl border border-stoneBorder bg-white text-forest hover:border-bronze hover:text-bronze transition-all text-xs font-semibold flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            <span class="hidden lg:inline">Gestionar</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openFavoritesDrawer()"
+            class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-stoneBorder hover:border-forest text-forest text-sm font-medium transition-all shadow-xs"
+            aria-label="Ver propiedades favoritas"
+          >
+            <svg class="w-4 h-4 text-bronze fill-bronze" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span class="hidden sm:inline">Favoritos</span>
+            <span id="favorites-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-forest text-white">
+              0
+            </span>
+          </button>
+
+          <a
+            href="#contacto"
+            onclick="openDirectWhatsApp(event)"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest hover:bg-forestLight text-white text-sm font-medium transition-all shadow-xs"
+          >
+            <span>WhatsApp</span>
+          </a>
+
+          <button
+            type="button"
+            onclick="toggleMobileMenu()"
+            class="md:hidden p-2.5 rounded-xl border border-stoneBorder bg-white text-forest"
+            aria-label="Abrir menú"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-stoneBorder bg-stoneBg px-4 py-4 space-y-2">
+      <a href="#propiedades" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-forest hover:bg-stoneSoft">Catálogo de propiedades</a>
+      <a href="#valorar" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-forest hover:bg-stoneSoft">Vender / Valorar propiedad</a>
+      <a href="#contacto" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-forest hover:bg-stoneSoft">Contáctanos</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO + FILTROS RÁPIDOS
+       ===================================================================== -->
+  <section id="inicio" class="relative pt-10 pb-14 sm:pt-14 sm:pb-18 border-b border-stoneBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stoneSoft border border-stoneBorder text-xs font-semibold uppercase tracking-wider text-forest">
+            <span class="w-2 h-2 rounded-full bg-bronze"></span>
+            Terra Inmobiliar · Cuenca, Ecuador
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[52px] font-semibold text-forest leading-[1.12] tracking-tight">
+            Tu nuevo hogar e inversión segura en <span class="italic text-bronze font-normal">Cuenca</span>.
+          </h1>
+
+          <p class="text-base sm:text-lg text-mutedText max-w-2xl leading-relaxed">
+            Conoce nuestro portafolio seleccionado de casas listas para entrega, suites y departamentos en los mejores sectores de Cuenca: Villa Roma, Av. General Escandón, Javier Loyola, El Valle y Condominio Vilanova.
+          </p>
+
+          <!-- Teléfonos directos visibles -->
+          <div class="pt-2 flex flex-wrap items-center gap-4 sm:gap-6 border-t border-stoneBorder/80 text-sm">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-forest text-white flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </span>
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-mutedText block">Línea Principal / WhatsApp</span>
+                <a href="https://wa.me/593960001629" target="_blank" rel="noopener" id="hero-phone-1" class="font-bold text-forest hover:text-bronze transition-colors">096 000 1629</a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-stoneSoft border border-stoneBorder text-forest flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </span>
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-mutedText block">Asesoría Directa</span>
+                <a href="https://wa.me/593987545172" target="_blank" rel="noopener" id="hero-phone-2" class="font-bold text-forest hover:text-bronze transition-colors">098 754 5172</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta destacada: Villa Roma (Propiedad #1) -->
+        <div class="lg:col-span-5">
+          <div onclick="openPropertyModal('TERRA-01')" class="cursor-pointer group relative rounded-3xl overflow-hidden shadow-soft border border-stoneBorder bg-stoneSoft aspect-[4/3]">
+            <img
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.src='https://placehold.co/800x600/EFECE6/1A362D?text=Villa+Roma+-+Cuenca'"
+              alt="Casas de Venta Sector Villa Roma Cuenca"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-forest/80 via-forest/20 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white flex items-end justify-between gap-4">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-bronze text-[11px] font-semibold uppercase tracking-wider mb-1.5">
+                  100% Listas para entrega
+                </span>
+                <p class="font-serif text-xl font-semibold leading-snug">Sector Villa Roma · Cuenca</p>
+                <p class="text-xs text-white/85">166 m² construcción · 3 dormitorios · $162.000 USD</p>
+              </div>
+              <span class="shrink-0 w-10 h-10 rounded-full bg-white text-forest flex items-center justify-center group-hover:bg-bronze group-hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Filtros -->
+      <div class="mt-10 sm:mt-12 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-soft border border-stoneBorder">
+        <form id="filter-form" onsubmit="event.preventDefault(); applyFilters();" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+          <div>
+            <label for="filter-type" class="block text-xs font-semibold uppercase tracking-wider text-mutedText mb-2">
+              Tipo de propiedad
+            </label>
+            <select id="filter-type" onchange="applyFilters()" class="w-full rounded-xl border border-stoneBorder bg-stoneBg px-3.5 py-3 text-sm font-medium text-forest focus:outline-none focus:border-bronze">
+              <option value="Todos">Todos los tipos</option>
+              <option value="Casa">Casa</option>
+              <option value="Suite">Suite</option>
+              <option value="Departamento">Departamento</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-sector" class="block text-xs font-semibold uppercase tracking-wider text-mutedText mb-2">
+              Sector / Proyecto
+            </label>
+            <select id="filter-sector" onchange="applyFilters()" class="w-full rounded-xl border border-stoneBorder bg-stoneBg px-3.5 py-3 text-sm font-medium text-forest focus:outline-none focus:border-bronze">
+              <option value="Todos">Todos los sectores</option>
+              <option value="Villa Roma">Villa Roma</option>
+              <option value="Av. General Escandón">Av. General Escandón</option>
+              <option value="Javier Loyola">Javier Loyola</option>
+              <option value="El Valle">El Valle</option>
+              <option value="Zona Residencial">Suite / Zona Residencial</option>
+              <option value="Condominio Vilanova">Condominio Vilanova</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-budget" class="block text-xs font-semibold uppercase tracking-wider text-mutedText mb-2">
+              Presupuesto máximo (USD)
+            </label>
+            <select id="filter-budget" onchange="applyFilters()" class="w-full rounded-xl border border-stoneBorder bg-stoneBg px-3.5 py-3 text-sm font-medium text-forest focus:outline-none focus:border-bronze">
+              <option value="9999999">Todos los precios</option>
+              <option value="70000">Hasta $70,000</option>
+              <option value="125000">Hasta $125,000</option>
+              <option value="165000">Hasta $165,000</option>
+              <option value="200000">Hasta $200,000</option>
+            </select>
+          </div>
+
+          <div class="flex gap-2">
+            <button
+              type="submit"
+              class="flex-1 bg-forest hover:bg-forestLight text-white font-semibold text-sm py-3 px-5 rounded-xl transition-all flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <span>Buscar</span>
+            </button>
+            <button
+              type="button"
+              onclick="resetFilters()"
+              class="px-3.5 py-3 rounded-xl border border-stoneBorder bg-stoneBg hover:bg-stoneSoft text-mutedText hover:text-forest text-sm font-medium transition-colors"
+            >
+              Limpiar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. CATÁLOGO DE PROPIEDADES EN EL ORDEN SOLICITADO
+       ===================================================================== -->
+  <section id="propiedades" class="py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bronze block mb-2">
+            Catálogo Terra Inmobiliar
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest">
+            Propiedades disponibles
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-3 self-start sm:self-end">
+          <span id="results-counter" class="text-sm text-mutedText font-medium">
+            Mostrando 6 propiedades
+          </span>
+          <select id="sort-select" onchange="applyFilters()" aria-label="Ordenar propiedades" class="rounded-xl border border-stoneBorder bg-white px-3 py-2 text-xs sm:text-sm font-medium text-forest focus:outline-none focus:border-bronze">
+            <option value="catalog">Orden seleccionado</option>
+            <option value="price-asc">Precio: menor a mayor</option>
+            <option value="price-desc">Precio: mayor a menor</option>
+            <option value="area-desc">Mayor metraje (m²)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Grid de propiedades -->
+      <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Renderizado por JS -->
+      </div>
+
+      <!-- Estado vacío -->
+      <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-stoneBorder">
+        <h3 class="font-serif text-2xl font-semibold text-forest mb-2">No encontramos propiedades con ese filtro</h3>
+        <p class="text-sm text-mutedText max-w-md mx-auto mb-6">
+          Prueba limpiando los filtros o escríbenos directo por WhatsApp para asesorarte con otras opciones disponibles en Cuenca.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-medium hover:bg-forestLight transition-colors">
+            Ver las 6 propiedades
+          </button>
+          <button onclick="openDirectWhatsApp(event)" class="px-5 py-2.5 rounded-xl border border-stoneBorder bg-stoneBg text-forest text-sm font-medium hover:border-bronze transition-colors">
+            Consultar por WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. SECCIÓN: VENDE O VALORA TU PROPIEDAD CON TERRA INMOBILIAR
+       ===================================================================== -->
+  <section id="valorar" class="py-16 sm:py-20 bg-stoneSoft border-y border-stoneBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl border border-stoneBorder shadow-soft overflow-hidden">
+        <div class="grid lg:grid-cols-12">
+          <div class="lg:col-span-5 bg-forest text-stoneBg p-8 sm:p-10 lg:p-12 flex flex-col justify-between">
+            <div class="space-y-5">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-bronze text-xs font-semibold uppercase tracking-wider">
+                Terra Inmobiliar · Asesoría
+              </span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold leading-tight">
+                ¿Deseas vender o conocer el valor comercial de tu inmueble?
+              </h2>
+              <p class="text-sm sm:text-base text-stoneBg/80 leading-relaxed">
+                Comercializamos tu casa, departamento o terreno en Cuenca con difusión profesional y acompañamiento legal hasta la firma de escrituras.
+              </p>
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-white/15 space-y-2 text-sm">
+              <p class="text-bronze font-semibold uppercase tracking-wider text-xs">Contáctanos directo</p>
+              <p class="text-white font-semibold">096 000 1629 · 098 754 5172</p>
+              <p class="text-stoneBg/75 text-xs">Cuenca, Azuay · Ecuador</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 p-8 sm:p-10 lg:p-12">
+            <form id="valuation-form" onsubmit="handleValuationSubmit(event)" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="val-type" class="block text-xs font-semibold uppercase tracking-wider text-mutedText mb-2">
+                    Tipo de propiedad *
+                  </label>
+                  <select id="val-type" required class="w-full rounded-xl border border-stoneBorder bg-stoneBg px-3.5 py-3 text-sm font-medium text-forest focus:outline-none focus:border-bronze">
+                    <option value="Casa">Casa</option>
+                    <option value="Departamento / Suite">Departamento / Suite</option>
+                    <option value="Terreno / Lote">Terreno / Lote</option>
+                    <option value="Local / Oficina">Local / Oficina</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="val-sector" class="block text-xs font-semibold uppercase tracking-wider text-mutedText mb-2">
+                    Sector en Cuenca *
+                  </label>
+                  <input
+                    id="val-sector"
+                    type="text"
+                    required
+                    placeholder="Ej. Villa Roma, El Valle, Challuabamba..."
+                    class="w-full rounded-xl border border-stoneBorder bg-stoneBg px-3.5 py-3 text-sm text-forest placeholder:text-mutedText/60 focus:outline-none focus:border-bronze"
+                  />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="val-area" class="block text-xs font-semibold uppercase tracking-wider text-mutedText mb-2">
+                    Metraje aproximado (m²) *
+                  </label>
+                  <input
+                    id="val-area"
+                    type="text"
+                    required
+                    placeholder="Ej. 166 m² construcción"
+                    class="w-full rounded-xl border border-stoneBorder bg-stoneBg px-3.5 py-3 text-sm text-forest placeholder:text-mutedText/60 focus:outline-none focus:border-bronze"
+                  />
+                </div>
+
+                <div>
+                  <label for="val-goal" class="block text-xs font-semibold uppercase tracking-wider text-mutedText mb-2">
+                    ¿Qué necesitas? *
+                  </label>
+                  <select id="val-goal" required class="w-full rounded-xl border border-stoneBorder bg-stoneBg px-3.5 py-3 text-sm font-medium text-forest focus:outline-none focus:border-bronze">
+                    <option value="Vender mi propiedad">Vender mi propiedad</option>
+                    <option value="Valoración comercial">Valoración comercial</option>
+                    <option value="Arrendar mi propiedad">Arrendar mi propiedad</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="val-name" class="block text-xs font-semibold uppercase tracking-wider text-mutedText mb-2">
+                    Tu nombre *
+                  </label>
+                  <input
+                    id="val-name"
+                    type="text"
+                    required
+                    placeholder="Nombre y apellido"
+                    class="w-full rounded-xl border border-stoneBorder bg-stoneBg px-3.5 py-3 text-sm text-forest placeholder:text-mutedText/60 focus:outline-none focus:border-bronze"
+                  />
+                </div>
+
+                <div>
+                  <label for="val-phone" class="block text-xs font-semibold uppercase tracking-wider text-mutedText mb-2">
+                    Tu WhatsApp / Teléfono *
+                  </label>
+                  <input
+                    id="val-phone"
+                    type="tel"
+                    required
+                    placeholder="Ej. 099 123 4567"
+                    class="w-full rounded-xl border border-stoneBorder bg-stoneBg px-3.5 py-3 text-sm text-forest placeholder:text-mutedText/60 focus:outline-none focus:border-bronze"
+                  />
+                </div>
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p class="text-xs text-mutedText">
+                  Preparamos el mensaje directo para el WhatsApp de Terra Inmobiliar.
+                </p>
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-bronze hover:bg-bronzeDark text-white font-semibold text-sm transition-all shrink-0"
+                >
+                  <span>Enviar por WhatsApp</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. PIE DE PÁGINA (FOOTER) - CONTÁCTANOS
+       ===================================================================== -->
+  <footer id="contacto" class="bg-forest text-stoneBg pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/15">
+        <div class="space-y-3">
+          <p id="footer-brand-name" class="font-serif text-2xl font-bold text-white">
+            Terra <span class="italic font-normal text-bronze">Inmobiliar</span>
+          </p>
+          <p class="text-sm text-stoneBg/75 leading-relaxed max-w-sm">
+            Bienes raíces en Cuenca, Ecuador. Venta de casas, suites, departamentos y proyectos residenciales con asesoría personalizada.
+          </p>
+        </div>
+
+        <div class="space-y-2.5 text-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-bronze mb-3">Navegación</p>
+          <div><a href="#propiedades" class="text-stoneBg/80 hover:text-white transition-colors">Catálogo de propiedades</a></div>
+          <div><a href="#valorar" class="text-stoneBg/80 hover:text-white transition-colors">Vender o valorar inmueble</a></div>
+          <div><button type="button" onclick="openFavoritesDrawer()" class="text-stoneBg/80 hover:text-white transition-colors">Mis favoritos guardados</button></div>
+          <div><button type="button" onclick="openPrivacyModal()" class="text-stoneBg/80 hover:text-white transition-colors">Política de Privacidad</button></div>
+        </div>
+
+        <div class="space-y-3 text-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-bronze mb-3">Contáctanos</p>
+          <p class="text-stoneBg/85">Cuenca, Azuay · Ecuador</p>
+          <p class="text-stoneBg/90">
+            Tel / WhatsApp 1:
+            <a href="https://wa.me/593960001629" target="_blank" rel="noopener" id="footer-phone-1" class="font-bold text-white hover:text-bronze underline underline-offset-4">096 000 1629</a>
+          </p>
+          <p class="text-stoneBg/90">
+            Tel / WhatsApp 2:
+            <a href="https://wa.me/593987545172" target="_blank" rel="noopener" id="footer-phone-2" class="font-bold text-white hover:text-bronze underline underline-offset-4">098 754 5172</a>
+          </p>
+          <div class="pt-1 flex flex-wrap gap-2">
+            <a
+              href="https://wa.me/593960001629?text=Hola%20Terra%20Inmobiliar,%20deseo%20informaci%C3%B3n%20sobre%20sus%20propiedades%20en%20Cuenca."
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-bronze hover:bg-bronzeDark text-white font-semibold text-xs transition-colors"
+            >
+              WhatsApp 096 000 1629
+            </a>
+            <a
+              href="https://wa.me/593987545172?text=Hola%20Terra%20Inmobiliar,%20deseo%20informaci%C3%B3n%20sobre%20sus%20propiedades%20en%20Cuenca."
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/25 hover:bg-white/10 text-white font-semibold text-xs transition-colors"
+            >
+              WhatsApp 098 754 5172
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stoneBg/60">
+        <p>© <span id="current-year"></span> Terra Inmobiliar Cuenca. Todos los derechos reservados.</p>
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="openPrivacyModal()" class="hover:text-white underline underline-offset-4">Privacidad</button>
+          <button type="button" onclick="reopenCookieBanner()" class="hover:text-white underline underline-offset-4">Cookies</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: DETALLE DE PROPIEDAD + AGENDA DE VISITA + WHATSAPP
+       ===================================================================== -->
+  <div id="property-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest/75 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
+    <div class="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-stoneBorder overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-stoneBorder bg-stoneBg shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-prop-sector" class="px-2.5 py-1 rounded-lg bg-forest text-white text-xs font-semibold">Sector</span>
+          <span id="modal-prop-type" class="text-xs font-semibold uppercase tracking-wider text-mutedText">Tipo</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="modal-fav-btn"
+            type="button"
+            class="p-2 rounded-xl border border-stoneBorder bg-white hover:border-bronze transition-colors"
+            title="Guardar en favoritos"
+          ></button>
+          <button
+            type="button"
+            onclick="closePropertyModal()"
+            class="p-2 rounded-xl border border-stoneBorder bg-white text-forest hover:bg-stoneSoft transition-colors"
+            aria-label="Cerrar detalle"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-y-auto p-5 sm:p-8 space-y-7">
+        <!-- Galería -->
+        <div class="space-y-3">
+          <div class="relative rounded-2xl overflow-hidden bg-stoneSoft aspect-[16/9] border border-stoneBorder">
+            <img
+              id="modal-main-image"
+              src=""
+              onerror="this.src='https://placehold.co/900x500/EFECE6/1A362D?text=Terra+Inmobiliar'"
+              alt="Imagen de propiedad"
+              class="w-full h-full object-cover"
+            />
+            <span id="modal-prop-badge" class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-bronze text-white text-xs font-semibold shadow-xs">
+              En Venta
+            </span>
+          </div>
+          <div id="modal-thumbnails" class="grid grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Título y precio -->
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 border-b border-stoneBorder">
+          <div>
+            <h3 id="modal-prop-title" class="font-serif text-2xl sm:text-3xl font-semibold text-forest">
+              Título
+            </h3>
+            <p id="modal-prop-address" class="text-sm text-mutedText mt-1">Cuenca, Ecuador</p>
+          </div>
+          <div class="md:text-right shrink-0">
+            <p class="text-xs uppercase tracking-wider text-mutedText font-semibold">Precio de venta</p>
+            <p id="modal-prop-price" class="font-serif text-2xl sm:text-3xl font-bold text-bronze">$0 USD</p>
+          </div>
+        </div>
+
+        <!-- Especificaciones -->
+        <div id="modal-specs-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+        <!-- Descripción y características -->
+        <div class="grid md:grid-cols-12 gap-6">
+          <div class="md:col-span-7 space-y-3">
+            <h4 class="font-serif text-lg font-semibold text-forest">Descripción</h4>
+            <p id="modal-prop-description" class="text-sm text-mutedText leading-relaxed"></p>
+          </div>
+          <div class="md:col-span-5 space-y-3 bg-stoneBg p-5 rounded-2xl border border-stoneBorder">
+            <h4 class="font-serif text-lg font-semibold text-forest">Detalles destacados</h4>
+            <ul id="modal-prop-amenities" class="space-y-2 text-xs sm:text-sm text-forest/90"></ul>
+          </div>
+        </div>
+
+        <!-- Contacto WhatsApp + Agenda -->
+        <div class="grid md:grid-cols-12 gap-6 pt-4 border-t border-stoneBorder">
+          <div class="md:col-span-5 bg-forest text-stoneBg rounded-2xl p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-bronze">Terra Inmobiliar</span>
+              <h4 class="font-serif text-xl font-semibold text-white">¿Te interesa esta propiedad?</h4>
+              <p class="text-xs sm:text-sm text-stoneBg/80 leading-relaxed">
+                Escríbenos directamente a cualquiera de nuestras líneas de WhatsApp para recibir más fotos, ubicación o financiamiento.
+              </p>
+            </div>
+            <div class="space-y-2.5">
+              <button
+                id="modal-whatsapp-cta-1"
+                type="button"
+                class="w-full py-3 px-4 rounded-xl bg-bronze hover:bg-bronzeDark text-white font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2"
+              >
+                <span>WhatsApp 096 000 1629</span>
+              </button>
+              <button
+                id="modal-whatsapp-cta-2"
+                type="button"
+                class="w-full py-3 px-4 rounded-xl border border-white/25 hover:bg-white/10 text-white font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2"
+              >
+                <span>WhatsApp 098 754 5172</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 bg-stoneBg rounded-2xl p-6 border border-stoneBorder">
+            <h4 class="font-serif text-xl font-semibold text-forest mb-1">Agendar una visita</h4>
+            <p class="text-xs text-mutedText mb-4">Elige día y horario; te confirmamos por WhatsApp.</p>
+
+            <form id="visit-form" onsubmit="handleVisitSubmit(event)" class="space-y-3.5">
+              <input type="text" id="visit-website-hp" name="website" tabindex="-1" autocomplete="off" class="hidden" />
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="visit-date" class="block text-xs font-semibold text-forest mb-1">Fecha *</label>
+                  <input id="visit-date" type="date" required class="w-full rounded-xl border border-stoneBorder bg-white px-3 py-2.5 text-sm text-forest focus:outline-none focus:border-bronze" />
+                </div>
+                <div>
+                  <label for="visit-time" class="block text-xs font-semibold text-forest mb-1">Horario *</label>
+                  <select id="visit-time" required class="w-full rounded-xl border border-stoneBorder bg-white px-3 py-2.5 text-sm text-forest focus:outline-none focus:border-bronze">
+                    <option value="Mañana (09:30 - 12:00)">Mañana (09:30 - 12:00)</option>
+                    <option value="Mediodía (12:00 - 14:30)">Mediodía (12:00 - 14:30)</option>
+                    <option value="Tarde (15:00 - 18:00)">Tarde (15:00 - 18:00)</option>
+                    <option value="Videollamada">Videollamada</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="visit-name" class="block text-xs font-semibold text-forest mb-1">Tu nombre *</label>
+                  <input id="visit-name" type="text" required placeholder="Nombre completo" class="w-full rounded-xl border border-stoneBorder bg-white px-3 py-2.5 text-sm text-forest focus:outline-none focus:border-bronze" />
+                </div>
+                <div>
+                  <label for="visit-phone" class="block text-xs font-semibold text-forest mb-1">Tu teléfono *</label>
+                  <input id="visit-phone" type="tel" required placeholder="099 123 4567" class="w-full rounded-xl border border-stoneBorder bg-white px-3 py-2.5 text-sm text-forest focus:outline-none focus:border-bronze" />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3 px-4 rounded-xl bg-forest hover:bg-forestLight text-white font-semibold text-sm transition-colors"
+              >
+                Solicitar visita por WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DRAWER 2: FAVORITOS GUARDADOS
+       ===================================================================== -->
+  <div id="favorites-drawer" class="fixed inset-0 z-50 hidden justify-end bg-forest/65 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl border-l border-stoneBorder flex flex-col justify-between">
+      <div class="px-6 py-5 border-b border-stoneBorder bg-stoneBg flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-forest">Mis Favoritos</h3>
+          <p class="text-xs text-mutedText">Propiedades guardadas en tu navegador</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeFavoritesDrawer()"
+          class="p-2 rounded-xl border border-stoneBorder bg-white text-forest hover:bg-stoneSoft"
+          aria-label="Cerrar favoritos"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="favorites-list" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+      <div id="favorites-footer" class="p-6 border-t border-stoneBorder bg-stoneBg space-y-3">
+        <button
+          type="button"
+          onclick="sendFavoritesShortlistWhatsApp()"
+          class="w-full py-3.5 px-4 rounded-xl bg-bronze hover:bg-bronzeDark text-white font-semibold text-sm transition-colors"
+        >
+          Consultar mis favoritos por WhatsApp
+        </button>
+        <button
+          type="button"
+          onclick="clearAllFavorites()"
+          class="w-full py-2 text-xs font-medium text-mutedText hover:text-forest transition-colors"
+        >
+          Vaciar lista
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: GESTIONAR FOTOS Y PROPIEDADES (PARA ACTUALIZAR SIN CÓDIGO)
+       ===================================================================== -->
+  <div id="manage-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest/75 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl bg-white rounded-3xl border border-stoneBorder shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 bg-stoneBg border-b border-stoneBorder flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-forest">Gestionar Catálogo · Terra Inmobiliar</h3>
+          <p class="text-xs text-mutedText">Cambia la foto principal de cualquier propiedad o agrega una nueva</p>
+        </div>
+        <button type="button" onclick="closeManageModal()" class="p-1.5 rounded-lg text-mutedText hover:text-forest">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6">
+        <div class="bg-stoneSoft/70 p-4 rounded-2xl border border-stoneBorder text-xs text-forest leading-relaxed">
+          <strong>Tip para tus fotos reales:</strong> Si subes este <code>index.html</code> a una carpeta en tu PC o Cloudflare junto con una carpeta llamada <code>fotos/</code>, puedes poner aquí rutas como <code>fotos/villa-roma.jpg</code> o enlaces directos de imágenes.
+        </div>
+
+        <div id="manage-properties-list" class="space-y-4">
+          <!-- Lista editable generada por JS -->
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-stoneBg border-t border-stoneBorder flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <button type="button" onclick="resetCatalogToDefault()" class="text-xs font-medium text-mutedText hover:text-forest underline">
+          Restaurar catálogo original
+        </button>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeManageModal()" class="px-4 py-2.5 rounded-xl border border-stoneBorder text-xs font-semibold text-forest">
+            Cerrar
+          </button>
+          <button type="button" onclick="saveCatalogChanges()" class="px-5 py-2.5 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forestLight">
+            Guardar cambios
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: POLÍTICA DE PRIVACIDAD
+       ===================================================================== -->
+  <div id="privacy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest/75 backdrop-blur-xs p-4">
+    <div class="w-full max-w-2xl bg-white rounded-3xl border border-stoneBorder shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
+      <div class="px-6 py-4 bg-stoneBg border-b border-stoneBorder flex items-center justify-between shrink-0">
+        <h3 class="font-serif text-xl font-semibold text-forest">Política de Privacidad · Terra Inmobiliar</h3>
+        <button type="button" onclick="closePrivacyModal()" class="p-1.5 rounded-lg text-mutedText hover:text-forest">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-sm text-mutedText leading-relaxed">
+        <p><strong class="text-forest">1. Responsable:</strong> Terra Inmobiliar, operando en Cuenca, Azuay, Ecuador (líneas de contacto 096 000 1629 y 098 754 5172).</p>
+        <p><strong class="text-forest">2. Favoritos y almacenamiento local:</strong> Este sitio utiliza almacenamiento local del navegador (<em>localStorage</em>) únicamente para recordar tus propiedades favoritas y tus preferencias de cookies.</p>
+        <p><strong class="text-forest">3. Contacto por WhatsApp y visitas:</strong> Los formularios preparan un mensaje estructurado hacia nuestras líneas oficiales de WhatsApp con los datos que ingresas voluntariamente para atender tu consulta o coordinar una visita.</p>
+      </div>
+      <div class="px-6 py-4 bg-stoneBg border-t border-stoneBorder flex justify-end shrink-0">
+        <button type="button" onclick="closePrivacyModal()" class="px-5 py-2.5 rounded-xl bg-forest text-white text-xs font-semibold">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       BANNER DE COOKIES
+       ===================================================================== -->
+  <div id="cookie-banner" class="fixed bottom-4 left-4 right-4 z-40 hidden">
+    <div class="max-w-4xl mx-auto bg-forest text-stoneBg rounded-2xl p-4 sm:p-5 shadow-2xl border border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="text-xs sm:text-sm text-stoneBg/90 leading-relaxed">
+        Usamos almacenamiento técnico necesario para guardar tus propiedades favoritas en este navegador.
+        <button type="button" onclick="openPrivacyModal()" class="underline text-bronze hover:text-white ml-1">Política de Privacidad</button>.
+      </div>
+      <div class="flex items-center gap-2.5 shrink-0 w-full sm:w-auto">
+        <button
+          type="button"
+          onclick="setCookieConsent('necessary')"
+          class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border border-white/25 hover:bg-white/10 text-xs font-semibold text-white transition-colors"
+        >
+          Solo necesarias
+        </button>
+        <button
+          type="button"
+          onclick="setCookieConsent('all')"
+          class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-bronze hover:bg-bronzeDark text-xs font-semibold text-white transition-colors"
+        >
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: CATÁLOGO EN EL ORDEN EXACTO DE TERRA INMOBILIAR
+       ===================================================================== -->
+  <script>
+    const PHONE_PRIMARY = '593960001629';
+    const PHONE_SECONDARY = '593987545172';
+
+    // Orden exacto solicitado:
+    // 1. Villa Roma
+    // 2. Avenida General Escandón
+    // 3. En venta Javier Loyola
+    // 4. En venta El Valle
+    // 5. Suite en venta
+    // 6. Condominio Vilanova
+    const DEFAULT_PROPERTIES = [
+      {
+        id: 'TERRA-01',
+        order: 1,
+        title: 'Casas de Venta — Sector Villa Roma',
+        type: 'Casa',
+        sector: 'Villa Roma',
+        price: 162000,
+        priceLabel: '$162,000',
+        status: '100% Listas para entrega',
+        areaConst: 166,
+        areaLand: 0,
+        bedrooms: 3,
+        bathrooms: 2.5,
+        parking: 2,
+        address: 'Sector Villa Roma, Cuenca · Ecuador',
+        description:
+          'Viviendas de diseño moderno en el exclusivo sector Villa Roma, Cuenca. Cuentan con 166 m² de construcción, 3 amplios dormitorios, sala y comedor iluminados, cocina contemporánea con acabados de primera y parqueadero. 100% listas para entrega inmediata.',
+        amenities: [
+          '166 m² de construcción',
+          '3 dormitorios amplios',
+          '100% listas para entrega inmediata',
+          'Acabados modernos y ventanales amplios',
+          'Parqueadero privado',
+          'Sector residencial de alta plusvalía'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80',
+          'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=80',
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=80'
+        ]
+      },
+      {
+        id: 'TERRA-02',
+        order: 2,
+        title: 'Casa de Venta — Av. General Escandón',
+        type: 'Casa',
+        sector: 'Av. General Escandón',
+        price: 170000,
+        priceLabel: '$170,000',
+        status: 'En Venta',
+        areaConst: 165,
+        areaLand: 0,
+        bedrooms: 3,
+        bathrooms: 3,
+        parking: 2,
+        address: 'Av. General Escandón, Cuenca · Ecuador',
+        description:
+          'Excelente oportunidad residencial en la Av. General Escandón, zona estratégica y consolidada de Cuenca. Dispone de 165 m² de construcción con distribución funcional, balcón frontal, excelente iluminación natural y garaje cubierto con portón automático.',
+        amenities: [
+          '165 m² de construcción',
+          'Ubicación estratégica sobre Av. General Escandón',
+          '3 dormitorios y área social amplia',
+          'Garaje cubierto con seguridad',
+          'Balcón frontal y buena iluminación',
+          'Cercanía a comercios, bancos y transporte'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1100&q=80',
+          'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1100&q=80',
+          'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=80'
+        ]
+      },
+      {
+        id: 'TERRA-03',
+        order: 3,
+        title: 'Casa en Venta — Javier Loyola',
+        type: 'Casa',
+        sector: 'Javier Loyola',
+        price: 158000,
+        priceLabel: '$158,000',
+        status: 'Por estrenar',
+        areaConst: 192,
+        areaLand: 196,
+        bedrooms: 3,
+        bathrooms: 3,
+        parking: 2,
+        address: 'Sector Javier Loyola, Cuenca / Azuay · Ecuador',
+        description:
+          'Amplia casa por estrenar en Javier Loyola con arquitectura moderna que combina piedra natural, madera y vidrio templado. Cuenta con 196 m² de terreno y 192 m² de construcción, patio posterior privado, lavandería y garaje frontal.',
+        amenities: [
+          '196 m² de terreno y 192 m² de construcción',
+          'Fachada contemporánea con detalles en piedra y madera',
+          '3 dormitorios confortables',
+          'Patio posterior y área de lavandería',
+          'Garaje frontal para 2 vehículos',
+          'Entorno tranquilo y seguro'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1100&q=80',
+          'https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=1100&q=80',
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1100&q=80'
+        ]
+      },
+      {
+        id: 'TERRA-04',
+        order: 4,
+        title: 'Casas en Venta — Sector El Valle',
+        type: 'Casa',
+        sector: 'El Valle',
+        price: 120000,
+        priceLabel: '$120,000',
+        status: 'En Venta',
+        areaConst: 163,
+        areaLand: 165,
+        bedrooms: 3,
+        bathrooms: 3,
+        parking: 2,
+        address: 'Sector El Valle, Cuenca · Ecuador',
+        description:
+          'Conjunto de casas modernas en el sector El Valle, Cuenca. Cada propiedad ofrece 165 m² de terreno y 163 m² de construcción, 3 dormitorios, terraza social, jardín frontal, cerramiento perimetral y agradable vista abierta.',
+        amenities: [
+          '165 m² de terreno y 163 m² de construcción',
+          '3 dormitorios con clósets completos',
+          'Arquitectura moderna y funcional',
+          'Jardín frontal y espacio para vehículos',
+          'Excelente relación precio / metraje',
+          'Financiamiento disponible'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=80',
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80',
+          'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=80'
+        ]
+      },
+      {
+        id: 'TERRA-05',
+        order: 5,
+        title: 'Suite en Venta — Edificio Moderno',
+        type: 'Suite',
+        sector: 'Zona Residencial',
+        price: 65000,
+        priceLabel: '$65,000',
+        status: 'Ideal Inversión',
+        areaConst: 50,
+        areaLand: 0,
+        bedrooms: 1,
+        bathrooms: 1,
+        parking: 1,
+        address: 'Zona Residencial, Cuenca · Ecuador',
+        description:
+          'Acogedora suite moderna de 50 m² habitables en edificio contemporáneo, perfecta para vivienda ejecutiva o inversión de alta rentabilidad en Cuenca. Incluye 1 dormitorio, cocina estilo americano, baño completo, parqueadero de 12,5 m² y bodega de 2,5 m².',
+        amenities: [
+          '50 m² de área habitable',
+          'Parqueadero cubierto de 12,5 m²',
+          'Bodega privada de 2,5 m²',
+          '1 dormitorio + cocina tipo americana',
+          'Acabados modernos y luminosos',
+          'Excelente opción para renta o primera vivienda'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=80',
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=80',
+          'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1100&q=80'
+        ]
+      },
+      {
+        id: 'TERRA-06',
+        order: 6,
+        title: 'Departamentos en Venta — Condominio Vilanova',
+        type: 'Departamento',
+        sector: 'Condominio Vilanova',
+        price: 112000,
+        priceLabel: 'Consultar / Desde $112,000',
+        status: '2 y 3 Dormitorios',
+        areaConst: 105,
+        areaLand: 0,
+        bedrooms: 3,
+        bathrooms: 2,
+        parking: 1,
+        address: 'Condominio Vilanova, Cuenca · Ecuador',
+        description:
+          'Exclusivo Condominio Vilanova en Cuenca con departamentos disponibles de 2 y 3 dormitorios. Edificio de diseño contemporáneo con balcones de vidrio templado, acabados de primera calidad, ascensor, parqueadero y seguridad.',
+        amenities: [
+          'Departamentos disponibles de 2 y 3 dormitorios',
+          'Balcones panorámicos con vidrio templado',
+          'Edificio moderno con ascensor',
+          'Acabados contemporáneos de primera',
+          'Parqueadero y bodega',
+          'Seguridad y ubicación privilegiada en Cuenca'
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1100&q=80',
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=80',
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80'
+        ]
+      }
+    ];
+
+    let properties = loadProperties();
+    let favoriteIds = loadFavorites();
+    let activeModalPropertyId = null;
+    let lastVisitSubmitTimestamp = 0;
+
+    function loadProperties() {
+      try {
+        const saved = localStorage.getItem('terra_inmobiliar_props_v1');
+        return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_PROPERTIES));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_PROPERTIES));
+      }
+    }
+
+    function savePropertiesToStorage() {
+      try {
+        localStorage.setItem('terra_inmobiliar_props_v1', JSON.stringify(properties));
+      } catch (e) {}
+    }
+
+    // -----------------------------------------------------------------------
+    // FAVORITOS
+    // -----------------------------------------------------------------------
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem('terra_inmobiliar_favs_v1');
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem('terra_inmobiliar_favs_v1', JSON.stringify(favoriteIds));
+      } catch (e) {}
+      document.getElementById('favorites-count-badge').textContent = favoriteIds.length;
+    }
+
+    function toggleFavorite(propertyId, event) {
+      if (event) event.stopPropagation();
+      const exists = favoriteIds.includes(propertyId);
+      if (exists) {
+        favoriteIds = favoriteIds.filter(id => id !== propertyId);
+        showToast('Propiedad eliminada de favoritos.');
+      } else {
+        favoriteIds.push(propertyId);
+        showToast('Propiedad guardada en favoritos.');
+      }
+      saveFavorites();
+      applyFilters();
+      renderFavoritesList();
+
+      if (activeModalPropertyId === propertyId) {
+        updateModalFavoriteButton(propertyId);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // FILTRADO Y RENDERIZADO
+    // -----------------------------------------------------------------------
+    function applyFilters() {
+      const typeVal = document.getElementById('filter-type').value;
+      const sectorVal = document.getElementById('filter-sector').value;
+      const maxBudget = Number(document.getElementById('filter-budget').value);
+      const sortVal = document.getElementById('sort-select').value;
+
+      let filtered = properties.filter(prop => {
+        const matchType = typeVal === 'Todos' || prop.type === typeVal;
+        const matchSector = sectorVal === 'Todos' || prop.sector === sectorVal;
+        const matchBudget = prop.price <= maxBudget;
+        return matchType && matchSector && matchBudget;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortVal === 'price-asc') return a.price - b.price;
+        if (sortVal === 'price-desc') return b.price - a.price;
+        if (sortVal === 'area-desc') return (b.areaConst || b.areaLand) - (a.areaConst || a.areaLand);
+        return (a.order || 99) - (b.order || 99);
+      });
+
+      renderPropertiesGrid(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-type').value = 'Todos';
+      document.getElementById('filter-sector').value = 'Todos';
+      document.getElementById('filter-budget').value = '9999999';
+      document.getElementById('sort-select').value = 'catalog';
+      applyFilters();
+    }
+
+    function renderPropertiesGrid(list) {
+      const grid = document.getElementById('properties-grid');
+      const empty = document.getElementById('empty-state');
+      const counter = document.getElementById('results-counter');
+
+      counter.textContent =
+        list.length === 1
+          ? 'Mostrando 1 propiedad'
+          : `Mostrando ${list.length} propiedades`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = list
+        .map(prop => {
+          const isFav = favoriteIds.includes(prop.id);
+
+          return `
+            <article
+              onclick="openPropertyModal('${prop.id}')"
+              class="property-card group cursor-pointer bg-white rounded-3xl border border-stoneBorder overflow-hidden shadow-card hover:shadow-soft hover:border-bronze/60 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div class="relative aspect-[16/11] bg-stoneSoft overflow-hidden">
+                  <img
+                    src="${prop.images[0]}"
+                    onerror="this.src='https://placehold.co/800x550/EFECE6/1A362D?text=${encodeURIComponent(prop.sector)}'"
+                    alt="${escapeHtml(prop.title)}"
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-transparent"></div>
+
+                  <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 rounded-lg bg-forest/90 backdrop-blur-xs text-white text-[11px] font-semibold">
+                      ${escapeHtml(prop.sector)}
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg bg-bronze text-white text-[11px] font-semibold">
+                      ${escapeHtml(prop.status)}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onclick="toggleFavorite('${prop.id}', event)"
+                    aria-label="Guardar en favoritos"
+                    class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/95 backdrop-blur-xs flex items-center justify-center shadow-xs hover:scale-105 transition-transform"
+                  >
+                    <svg class="w-4 h-4 ${isFav ? 'text-bronze fill-bronze' : 'text-forest fill-none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </button>
+
+                  <div class="absolute bottom-3.5 left-4 right-4 text-white">
+                    <span class="text-[10px] uppercase tracking-wider text-white/85 block">${escapeHtml(prop.type)}</span>
+                    <p class="font-serif text-2xl font-bold tracking-tight">${escapeHtml(prop.priceLabel || ('$' + prop.price.toLocaleString('en-US')))}</p>
+                  </div>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-4">
+                  <div>
+                    <h3 class="font-serif text-xl font-semibold text-forest group-hover:text-bronze transition-colors line-clamp-1">
+                      ${escapeHtml(prop.title)}
+                    </h3>
+                    <p class="text-xs text-mutedText mt-1 line-clamp-1">${escapeHtml(prop.address)}</p>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2 pt-3 border-t border-stoneBorder text-xs text-forest">
+                    <div>
+                      <span class="text-mutedText block text-[11px]">Construcción</span>
+                      <span class="font-semibold">${prop.areaConst} m²</span>
+                    </div>
+                    <div>
+                      <span class="text-mutedText block text-[11px]">${prop.areaLand > 0 ? 'Terreno' : 'Dormitorios'}</span>
+                      <span class="font-semibold">${prop.areaLand > 0 ? prop.areaLand + ' m²' : prop.bedrooms + (prop.bedrooms === 1 ? ' dorm.' : ' dorms.')}</span>
+                    </div>
+                    <div>
+                      <span class="text-mutedText block text-[11px]">Parqueos</span>
+                      <span class="font-semibold">${prop.parking} ${prop.parking === 1 ? 'auto' : 'autos'}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-5 sm:px-6 pb-5 flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="openPropertyModal('${prop.id}')"
+                  class="flex-1 py-2.5 px-4 rounded-xl bg-stoneBg group-hover:bg-forest text-forest group-hover:text-white border border-stoneBorder group-hover:border-forest text-xs font-semibold transition-colors"
+                >
+                  Ver detalles y agendar
+                </button>
+                <button
+                  type="button"
+                  onclick="openPropertyWhatsApp('${prop.id}', PHONE_PRIMARY, event)"
+                  title="Consultar por WhatsApp (096 000 1629)"
+                  class="p-2.5 rounded-xl border border-stoneBorder hover:border-bronze text-bronze hover:bg-bronze hover:text-white transition-colors"
+                  aria-label="WhatsApp"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                  </svg>
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // MODAL DE DETALLE DE PROPIEDAD
+    // -----------------------------------------------------------------------
+    function openPropertyModal(propertyId) {
+      const prop = properties.find(p => p.id === propertyId);
+      if (!prop) return;
+
+      activeModalPropertyId = propertyId;
+
+      document.getElementById('modal-prop-sector').textContent = prop.sector;
+      document.getElementById('modal-prop-type').textContent = prop.type;
+      document.getElementById('modal-prop-badge').textContent = prop.status;
+      document.getElementById('modal-prop-title').textContent = prop.title;
+      document.getElementById('modal-prop-address').textContent = prop.address;
+      document.getElementById('modal-prop-price').textContent = `${prop.priceLabel || ('$' + prop.price.toLocaleString('en-US'))} USD`;
+      document.getElementById('modal-prop-description').textContent = prop.description;
+
+      const mainImg = document.getElementById('modal-main-image');
+      mainImg.src = prop.images[0];
+
+      const thumbsContainer = document.getElementById('modal-thumbnails');
+      thumbsContainer.innerHTML = prop.images
+        .map(
+          (imgUrl, idx) => `
+          <button
+            type="button"
+            onclick="switchModalImage('${imgUrl}', this)"
+            class="modal-thumb rounded-xl overflow-hidden border-2 ${idx === 0 ? 'border-bronze' : 'border-transparent'} aspect-[16/10] bg-stoneSoft focus:outline-none"
+          >
+            <img src="${imgUrl}" onerror="this.src='https://placehold.co/300x200/EFECE6/1A362D?text=Foto+${idx + 1}'" alt="Miniatura ${idx + 1}" class="w-full h-full object-cover" />
+          </button>
+        `
+        )
+        .join('');
+
+      const specsGrid = document.getElementById('modal-specs-grid');
+      specsGrid.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-stoneBg border border-stoneBorder">
+          <span class="text-[11px] text-mutedText block">Construcción</span>
+          <span class="font-serif text-lg font-bold text-forest">${prop.areaConst} m²</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-stoneBg border border-stoneBorder">
+          <span class="text-[11px] text-mutedText block">${prop.areaLand > 0 ? 'Terreno' : 'Dormitorios'}</span>
+          <span class="font-serif text-lg font-bold text-forest">${prop.areaLand > 0 ? prop.areaLand + ' m²' : prop.bedrooms + (prop.bedrooms === 1 ? ' dorm.' : ' dorms.')}</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-stoneBg border border-stoneBorder">
+          <span class="text-[11px] text-mutedText block">Distribución</span>
+          <span class="font-serif text-lg font-bold text-forest">${prop.bedrooms} D · ${prop.bathrooms} B</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-stoneBg border border-stoneBorder">
+          <span class="text-[11px] text-mutedText block">Parqueaderos</span>
+          <span class="font-serif text-lg font-bold text-forest">${prop.parking} ${prop.parking === 1 ? 'auto' : 'autos'}</span>
+        </div>
+      `;
+
+      document.getElementById('modal-prop-amenities').innerHTML = prop.amenities
+        .map(
+          item => `
+          <li class="flex items-start gap-2">
+            <span class="text-bronze font-bold mt-0.5">✓</span>
+            <span>${escapeHtml(item)}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      updateModalFavoriteButton(propertyId);
+
+      document.getElementById('modal-whatsapp-cta-1').onclick = () =>
+        openPropertyWhatsApp(propertyId, PHONE_PRIMARY);
+      document.getElementById('modal-whatsapp-cta-2').onclick = () =>
+        openPropertyWhatsApp(propertyId, PHONE_SECONDARY);
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('visit-date').min = tomorrow.toISOString().split('T')[0];
+
+      const modal = document.getElementById('property-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function switchModalImage(url, btnElement) {
+      document.getElementById('modal-main-image').src = url;
+      document.querySelectorAll('.modal-thumb').forEach(el => {
+        el.classList.remove('border-bronze');
+        el.classList.add('border-transparent');
+      });
+      if (btnElement) {
+        btnElement.classList.remove('border-transparent');
+        btnElement.classList.add('border-bronze');
+      }
+    }
+
+    function updateModalFavoriteButton(propertyId) {
+      const isFav = favoriteIds.includes(propertyId);
+      const btn = document.getElementById('modal-fav-btn');
+      btn.onclick = () => toggleFavorite(propertyId);
+      btn.innerHTML = `
+        <svg class="w-5 h-5 ${isFav ? 'text-bronze fill-bronze' : 'text-forest fill-none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+      `;
+    }
+
+    function closePropertyModal() {
+      const modal = document.getElementById('property-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      activeModalPropertyId = null;
+    }
+
+    // -----------------------------------------------------------------------
+    // FORMULARIO DE VISITA
+    // -----------------------------------------------------------------------
+    function handleVisitSubmit(e) {
+      e.preventDefault();
+      if (document.getElementById('visit-website-hp').value) return;
+
+      const now = Date.now();
+      if (now - lastVisitSubmitTimestamp < 12000) {
+        showToast('Espera unos segundos antes de enviar otra solicitud.');
+        return;
+      }
+
+      const prop = properties.find(p => p.id === activeModalPropertyId);
+      const dateVal = document.getElementById('visit-date').value;
+      const timeVal = document.getElementById('visit-time').value;
+      const nameVal = document.getElementById('visit-name').value.trim();
+      const phoneVal = document.getElementById('visit-phone').value.trim();
+
+      if (!prop || !dateVal || !nameVal || !phoneVal) return;
+
+      lastVisitSubmitTimestamp = now;
+
+      const message =
+        `Hola Terra Inmobiliar, deseo agendar una visita:\n\n` +
+        `• Propiedad: ${prop.title}\n` +
+        `• Sector: ${prop.sector}\n` +
+        `• Fecha preferida: ${dateVal}\n` +
+        `• Horario: ${timeVal}\n` +
+        `• Nombre: ${nameVal}\n` +
+        `• Teléfono: ${phoneVal}`;
+
+      showToast('Abriendo WhatsApp de Terra Inmobiliar...');
+      document.getElementById('visit-form').reset();
+      openWhatsAppUrl(message, PHONE_PRIMARY);
+    }
+
+    // -----------------------------------------------------------------------
+    // FAVORITOS DRAWER
+    // -----------------------------------------------------------------------
+    function openFavoritesDrawer() {
+      renderFavoritesList();
+      const drawer = document.getElementById('favorites-drawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeFavoritesDrawer() {
+      const drawer = document.getElementById('favorites-drawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderFavoritesList() {
+      const container = document.getElementById('favorites-list');
+      const footer = document.getElementById('favorites-footer');
+      const savedProps = properties.filter(p => favoriteIds.includes(p.id));
+
+      if (savedProps.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <p class="font-serif text-lg font-semibold text-forest">Aún no tienes favoritos</p>
+            <p class="text-xs text-mutedText max-w-xs mx-auto">
+              Toca el corazón en cualquier propiedad para guardarla y enviarla por WhatsApp.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = savedProps
+        .map(
+          prop => `
+          <div class="flex gap-3.5 p-3 rounded-2xl border border-stoneBorder bg-stoneBg items-center">
+            <img
+              src="${prop.images[0]}"
+              onerror="this.src='https://placehold.co/160x120/EFECE6/1A362D?text=Inmueble'"
+              alt="${escapeHtml(prop.title)}"
+              class="w-20 h-20 rounded-xl object-cover shrink-0"
+            />
+            <div class="flex-1 min-w-0">
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-bronze">${escapeHtml(prop.sector)}</span>
+              <h4 class="font-serif text-sm font-semibold text-forest truncate">${escapeHtml(prop.title)}</h4>
+              <p class="text-xs font-bold text-forest mt-0.5">${escapeHtml(prop.priceLabel || ('$' + prop.price.toLocaleString('en-US')))}</p>
+              <div class="flex items-center gap-3 mt-2">
+                <button type="button" onclick="closeFavoritesDrawer(); openPropertyModal('${prop.id}');" class="text-[11px] font-semibold text-forest underline">
+                  Ver ficha
+                </button>
+                <button type="button" onclick="toggleFavorite('${prop.id}')" class="text-[11px] text-mutedText hover:text-bronze">
+                  Quitar
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function clearAllFavorites() {
+      favoriteIds = [];
+      saveFavorites();
+      applyFilters();
+      renderFavoritesList();
+      showToast('Lista de favoritos vaciada.');
+    }
+
+    function sendFavoritesShortlistWhatsApp() {
+      const savedProps = properties.filter(p => favoriteIds.includes(p.id));
+      if (savedProps.length === 0) return;
+
+      const lines = savedProps.map(
+        (p, idx) => `${idx + 1}. ${p.title} (${p.sector}) - ${p.priceLabel || ('$' + p.price.toLocaleString('en-US'))}`
+      );
+
+      const message =
+        `Hola Terra Inmobiliar, me interesan estas propiedades que guardé en su web:\n\n` +
+        lines.join('\n');
+
+      openWhatsAppUrl(message, PHONE_PRIMARY);
+    }
+
+    // -----------------------------------------------------------------------
+    // GESTOR DE FOTOS / PRECIOS EN EL NAVEGADOR
+    // -----------------------------------------------------------------------
+    function openManageModal() {
+      const container = document.getElementById('manage-properties-list');
+      container.innerHTML = properties
+        .map(
+          (p, idx) => `
+          <div class="p-4 rounded-2xl border border-stoneBorder bg-stoneBg space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-forest">#${idx + 1} · ${escapeHtml(p.sector)}</span>
+              <span class="text-[11px] text-mutedText">${escapeHtml(p.type)}</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-mutedText mb-1">Título</label>
+                <input data-idx="${idx}" data-field="title" type="text" value="${escapeHtml(p.title)}" class="manage-input w-full rounded-xl border border-stoneBorder bg-white px-3 py-2 text-xs text-forest" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-mutedText mb-1">Precio visible</label>
+                <input data-idx="${idx}" data-field="priceLabel" type="text" value="${escapeHtml(p.priceLabel || ('$' + p.price.toLocaleString('en-US')))}" class="manage-input w-full rounded-xl border border-stoneBorder bg-white px-3 py-2 text-xs text-forest" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-mutedText mb-1">URL o ruta de foto principal (ej. fotos/villa-roma.jpg)</label>
+              <input data-idx="${idx}" data-field="image0" type="text" value="${escapeHtml(p.images[0])}" class="manage-input w-full rounded-xl border border-stoneBorder bg-white px-3 py-2 text-xs text-forest" />
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      const modal = document.getElementById('manage-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeManageModal() {
+      const modal = document.getElementById('manage-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveCatalogChanges() {
+      const inputs = document.querySelectorAll('.manage-input');
+      inputs.forEach(input => {
+        const idx = Number(input.dataset.idx);
+        const field = input.dataset.field;
+        const val = input.value.trim();
+        if (!properties[idx]) return;
+
+        if (field === 'title' && val) properties[idx].title = val;
+        if (field === 'priceLabel' && val) {
+          properties[idx].priceLabel = val;
+          const numeric = Number(val.replace(/\D/g, ''));
+          if (numeric > 0) properties[idx].price = numeric;
+        }
+        if (field === 'image0' && val) {
+          properties[idx].images[0] = val;
+        }
+      });
+
+      savePropertiesToStorage();
+      applyFilters();
+      closeManageModal();
+      showToast('Catálogo actualizado correctamente.');
+    }
+
+    function resetCatalogToDefault() {
+      properties = JSON.parse(JSON.stringify(DEFAULT_PROPERTIES));
+      savePropertiesToStorage();
+      applyFilters();
+      closeManageModal();
+      showToast('Catálogo restaurado a los valores iniciales.');
+    }
+
+    // -----------------------------------------------------------------------
+    // WHATSAPP HELPERS
+    // -----------------------------------------------------------------------
+    function openWhatsAppUrl(text, phone = PHONE_PRIMARY) {
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openDirectWhatsApp(e) {
+      if (e) e.preventDefault();
+      openWhatsAppUrl(
+        'Hola Terra Inmobiliar, visité su página web y me gustaría recibir asesoría sobre propiedades en Cuenca.',
+        PHONE_PRIMARY
+      );
+    }
+
+    function openPropertyWhatsApp(propertyId, phone = PHONE_PRIMARY, event) {
+      if (event) event.stopPropagation();
+      const prop = properties.find(p => p.id === propertyId);
+      if (!prop) return;
+
+      const message =
+        `Hola Terra Inmobiliar, me interesa esta propiedad que vi en su web:\n\n` +
+        `• Propiedad: ${prop.title}\n` +
+        `• Sector: ${prop.sector}\n` +
+        `• Precio: ${prop.priceLabel || ('$' + prop.price.toLocaleString('en-US'))} USD\n\n` +
+        `¿Me pueden brindar más información?`;
+
+      openWhatsAppUrl(message, phone);
+    }
+
+    function handleValuationSubmit(e) {
+      e.preventDefault();
+      const type = document.getElementById('val-type').value;
+      const sector = document.getElementById('val-sector').value.trim();
+      const area = document.getElementById('val-area').value.trim();
+      const goal = document.getElementById('val-goal').value;
+      const name = document.getElementById('val-name').value.trim();
+      const phone = document.getElementById('val-phone').value.trim();
+
+      const message =
+        `Hola Terra Inmobiliar, solicito información para ${goal.toLowerCase()}:\n\n` +
+        `• Tipo: ${type}\n` +
+        `• Sector: ${sector}\n` +
+        `• Metraje: ${area}\n` +
+        `• Nombre: ${name}\n` +
+        `• Teléfono: ${phone}`;
+
+      showToast('Preparando mensaje en WhatsApp...');
+      openWhatsAppUrl(message, PHONE_PRIMARY);
+    }
+
+    // -----------------------------------------------------------------------
+    // COOKIES, PRIVACIDAD Y UTILIDADES
+    // -----------------------------------------------------------------------
+    function initCookieBanner() {
+      try {
+        if (!localStorage.getItem('terra_inmobiliar_cookies')) {
+          document.getElementById('cookie-banner').classList.remove('hidden');
+        }
+      } catch (e) {}
+    }
+
+    function setCookieConsent(choice) {
+      try {
+        localStorage.setItem('terra_inmobiliar_cookies', choice);
+      } catch (e) {}
+      document.getElementById('cookie-banner').classList.add('hidden');
+      showToast('Preferencia de privacidad guardada.');
+    }
+
+    function reopenCookieBanner() {
+      document.getElementById('cookie-banner').classList.remove('hidden');
+    }
+
+    function openPrivacyModal() {
+      const modal = document.getElementById('privacy-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePrivacyModal() {
+      const modal = document.getElementById('privacy-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function showToast(text) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className =
+        'pointer-events-auto bg-forest text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-white/15 transition-all duration-300';
+      toast.textContent = text;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closePropertyModal();
+        closeFavoritesDrawer();
+        closeManageModal();
+        closePrivacyModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      document.getElementById('favorites-count-badge').textContent = favoriteIds.length;
+      applyFilters();
+      initCookieBanner();
+    });
+  </script>
+</body>
+</html>
