@@ -1,330 +1,67 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terra Inmobiliar | Bienes Raíces y Propiedades</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terra Inmobiliar - Bienes Raíces</title>
   <style>
     :root {
-      --bg: #f8f7f4;
-      --surface: #ffffff;
-      --text: #1c2421;
-      --muted: #5c6863;
-      --accent: #1f4e3d;
-      --accent-hover: #163a2d;
-      --border: #e3e6e4;
+      --primary: #1a365d;
+      --secondary: #319795;
+      --dark: #2d3748;
+      --light: #f7fafc;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    header {
-      background-color: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 68px;
-    }
-
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-decoration: none;
-      letter-spacing: 0.3px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 500;
-      font-size: 0.95rem;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .hero {
-      padding: 72px 0;
-      text-align: center;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.15;
-      margin-bottom: 16px;
-      color: var(--text);
-    }
-
-    .hero p {
-      max-width: 620px;
-      margin: 0 auto 28px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .btn {
-      display: inline-block;
-      background-color: var(--accent);
-      color: #fff;
-      padding: 12px 24px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-
-    .btn:hover {
-      background-color: var(--accent-hover);
-    }
-
-    section {
-      padding: 56px 0;
-    }
-
-    .section-title {
-      font-size: 1.6rem;
-      margin-bottom: 8px;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      margin-bottom: 32px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      background-color: #eaf2ee;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 16px;
-    }
-
-    .price {
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--text);
-    }
-
-    .contact-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 32px;
-      max-width: 640px;
-    }
-
-    .field {
-      margin-bottom: 16px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      background: var(--surface);
-      margin-top: 40px;
-    }
-
-    #status-msg {
-      margin-top: 12px;
-      font-size: 0.9rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
+    body { font-family: sans-serif; line-height: 1.6; color: var(--dark); background: var(--light); margin: 0; padding: 0; }
+    header { background: var(--primary); color: white; padding: 2rem 1rem; text-align: center; }
+    .container { max-width: 1000px; margin: auto; padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+    .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .contact-info { background: white; padding: 30px; border-radius: 8px; margin-top: 40px; text-align: center; }
+    .btn-whatsapp { display: inline-block; background: #25d366; color: white; padding: 10px 20px; border-radius: 20px; text-decoration: none; font-weight: bold; margin-top: 10px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">Terra Inmobiliar</a>
-      <ul class="nav-links">
-        <li><a href="#propiedades">Propiedades</a></li>
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
+
+<header>
+  <h1>Terra Inmobiliar</h1>
+  <p>Tu socio de confianza en bienes raíces</p>
+</header>
+
+<div class="container">
+  <h2>Propiedades Destacadas</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Villa Roma</h3>
+      <p>Hermosa casa residencial.</p>
     </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container">
-        <h1>Encuentra el espacio ideal para vivir o invertir</h1>
-        <p>
-          Asesoría inmobiliaria clara, confiable y personalizada para compra, venta, alquiler y proyectos de tierra.
-        </p>
-        <a href="#contacto" class="btn">Solicitar asesoría</a>
-      </div>
-    </section>
-
-    <section id="propiedades">
-      <div class="container">
-        <h2 class="section-title">Propiedades destacadas</h2>
-        <p class="section-subtitle">Plantilla base lista para que agregues tus inmuebles reales.</p>
-        <div class="grid">
-          <article class="card">
-            <span class="badge">Disponible</span>
-            <h3>Propiedad Residencial 01</h3>
-            <p>Espacio luminoso con áreas verdes, buena conectividad y documentación al día.</p>
-            <div class="price">Consultar precio</div>
-          </article>
-          <article class="card">
-            <span class="badge">Terreno</span>
-            <h3>Terreno Urbano / Campestre</h3>
-            <p>Ideal para vivienda o desarrollo, con acceso vial y servicios básicos cercanos.</p>
-            <div class="price">Consultar precio</div>
-          </article>
-          <article class="card">
-            <span class="badge">Inversión</span>
-            <h3>Local / Espacio Comercial</h3>
-            <p>Ubicación estratégica con alto flujo peatonal y vehicular para tu negocio.</p>
-            <div class="price">Consultar precio</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="servicios">
-      <div class="container">
-        <h2 class="section-title">Nuestros servicios</h2>
-        <p class="section-subtitle">Acompañamiento integral en cada etapa de tu operación.</p>
-        <div class="grid">
-          <div class="card">
-            <h3>Compra y venta</h3>
-            <p>Promoción efectiva y seguimiento cercano hasta el cierre de la operación.</p>
-          </div>
-          <div class="card">
-            <h3>Administración de inmuebles</h3>
-            <p>Gestión de alquileres, mantenimiento preventivo y control de pagos.</p>
-          </div>
-          <div class="card">
-            <h3>Asesoría y valoración</h3>
-            <p>Orientación práctica para tomar decisiones seguras según tu presupuesto.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contacto">
-      <div class="container">
-        <h2 class="section-title">Contacto</h2>
-        <p class="section-subtitle">Déjanos tus datos y nos pondremos en contacto contigo.</p>
-        <div class="contact-box">
-          <form id="contact-form">
-            <div class="field">
-              <label for="nombre">Nombre completo</label>
-              <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre" />
-            </div>
-            <div class="field">
-              <label for="correo">Correo electrónico o teléfono</label>
-              <input id="correo" name="correo" type="text" required placeholder="correo@ejemplo.com" />
-            </div>
-            <div class="field">
-              <label for="mensaje">Mensaje</label>
-              <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos qué buscas..."></textarea>
-            </div>
-            <button type="submit" class="btn">Enviar consulta</button>
-            <p id="status-msg"></p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>&copy; <span id="year"></span> Terra Inmobiliar. Todos los derechos reservados.</p>
+    <div class="card">
+      <h3>Avenida General Escandón</h3>
+      <p>Excelente ubicación.</p>
     </div>
-  </footer>
+    <div class="card">
+      <h3>Javier Loyola</h3>
+      <p>Propiedad amplia.</p>
+    </div>
+    <div class="card">
+      <h3>El Valle</h3>
+      <p>Alta plusvalía.</p>
+    </div>
+    <div class="card">
+      <h3>Suite en Venta</h3>
+      <p>Moderna suite.</p>
+    </div>
+    <div class="card">
+      <h3>Condominio Vilanova</h3>
+      <p>Departamentos seguros.</p>
+    </div>
+  </div>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+  <div class="contact-info">
+    <h2>Contacto Directo</h2>
+    <p>Teléfonos: 0960001629 / 0987545172</p>
+    <a href="https://wa.me/593960001629" class="btn-whatsapp" target="_blank">Escríbenos por WhatsApp</a>
+  </div>
+</div>
 
-    const form = document.getElementById("contact-form");
-    const statusMsg = document.getElementById("status-msg");
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      statusMsg.textContent = "Gracias por tu mensaje. Completa la conexión de tu formulario cuando desees recibir consultas.";
-      form.reset();
-    });
-  </script>
 </body>
 </html>
